@@ -98,3 +98,10 @@ A typical end-to-end testing flow when a change spans NexusKit and the plugin:
    - Stable plugin lands in DalamudRepo's `DownloadLinkInstall` — every player gets the update
 
 If the cascade is too heavy for a small change (no NexusKit-side change needed), skip step 1 and tag only Modules + Plugin.
+
+
+## Promoting a tested release candidate
+
+Use the last successful RC commit for the stable release. Before tagging stable, remove every RC GitHub pre-release and its Git tag, including earlier candidates. Then tag that same commit with the stable SemVer version represented by the candidate: for example, remove `v0.2.0-rc.1` (and any later RCs), then tag the tested commit `v0.2.0`. Complete the consumer constraint-floor and lock-file updates described in the cross-repo cascade before tagging stable.
+
+For each candidate, run `gh release delete <tag> --repo NexusFFXIV/NexusKit.Modules --cleanup-tag --yes`, then tag and push the stable version from the selected RC commit. Also remove the local copy of each deleted candidate tag with `git tag -d <tag>`. Do not leave an RC release or tag behind after promotion.
