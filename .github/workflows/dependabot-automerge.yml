@@ -12,5 +12,9 @@ permissions:
 
 jobs:
   automerge:
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.user.login == 'dependabot[bot]' &&
+       !github.event.pull_request.draft)
     uses: NexusFFXIV/.github/.github/workflows/dependabot-automerge.yml@main
     secrets: inherit

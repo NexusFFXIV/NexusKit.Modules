@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   normalize:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     uses: NexusFFXIV/.github/.github/workflows/dependabot-normalize.yml@main
     with:
       solution: NexusKit.Modules.sln
